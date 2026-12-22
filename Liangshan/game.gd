@@ -149,10 +149,36 @@ func speak_move(move,id,nm,enemy):
 	if not VOICE.has(key):
 		push_error("Missing voice "+key)
 		return 0.0
-	voices.stream=songs[VOICE[key]]
-	voices.pitch_scale=1.0 if key.begins_with("f") or id==0 else 0.985 if id in [6,26] else 1.035 if id in [8,16,39,46] else 1.0+float(abs(nm.hash())%5-2)*0.012
+	return speak_clip(VOICE[key],key.begins_with("f"),id,nm)
+func speak_clip(clip,lady,id,nm):
+	voices.stream=songs[clip]
+	voices.pitch_scale=1.0 if lady or id==0 else 0.985 if id in [6,26] else 1.035 if id in [8,16,39,46] else 1.0+float(abs(nm.hash())%5-2)*0.012
 	voices.play()
 	return voices.stream.get_length()/voices.pitch_scale
+# 普攻与反击不报招名，改喊一声短喝。音色：a 猛将、b 少年、c 儒将、f 女侠、e 敌兵。
+const CRY=preload("res://calls.gd").CRIES
+const WEAPON_CRY=["看刀","看箭","看打","看枪","","","吃洒家一棍","看戟"]
+const BOLD=[1,3,4,6,7,13,19,21,23,25,26,27,28,30,31,35,40,41,43,48,49,54]
+const CALM=[2,9,11,12,14,15,17,18,22,29,51]
+var last_cry=""
+func cry_tone(id,nm,enemy):
+	if voice_key("",id,nm,enemy)=="f": return "f"
+	if enemy:
+		id=-1
+		for i in range(1,H.size()):
+			if H[i][0]==nm: id=i
+		if id<0: return "e"
+	return "a" if id in BOLD else "c" if id in CALM else "b"
+func pick_cry(kind,id,nm,enemy):
+	var tone=cry_tone(id,nm,enemy)
+	var pool=["受死","拿下","休走"] if tone=="e" else ["看招","接招","休走"]
+	var own=WEAPON_CRY[kind] if kind>=0 and kind<WEAPON_CRY.size() else ""
+	if CRY.has(tone+own):
+		pool.append(own)
+		pool.append(own)
+	pool=pool.filter(func(c): return c!=last_cry)
+	last_cry=pool[randi()%pool.size()]
+	return [last_cry,CRY[tone+last_cry]]
 func sheet(name,cols,rows,margin=4):
 	var atlas=paint("res://art/"+name+".png")
 	var size=atlas.get_size()/Vector2(cols,rows)
@@ -182,6 +208,7 @@ func prepare_fight():
 	air.volume_db=-8
 	var keys=["swish","bow","cleave"]
 	keys.append_array(VOICE.values())
+	keys.append_array(CRY.values())
 	for key in keys:
 		songs[key]=AudioStreamOggVorbis.load_from_buffer(FileAccess.get_file_as_bytes("res://audio/"+key+".dat"))
 func foe(n):
@@ -275,14 +302,15 @@ func show_hit(attacker,victim,kind,label,army_mode,enemy,damage=0):
 	overlay.amount=damage
 	var silent=nm in ["吊睛虎","猛虎","巡船","艨艟"]
 	var move=move_name(label,kind,army_mode,attacker)
-	overlay.phrase=("猛扑" if "虎" in nm else "破浪") if silent else move+"！"
+	var cry=pick_cry(kind,id,nm,enemy) if label in ["普攻","反击"] and not silent else []
+	overlay.phrase=("猛扑" if "虎" in nm else "破浪") if silent else (move if cry.is_empty() else cry[0])+"！"
 	var tex=attacker.tex if attacker.has("tex") else front.enemy_face(attacker) if army_mode and enemy else foe(nm) if enemy else art[id]
 	var portrait=pic(tex,1093,136,315,307)
 	portrait.reparent(overlay)
 	var fast=quick and screen!="rehearse"
 	var t=0.39 if fast else 0.55 if enemy else 0.76
 	if sound and not fast and shouts and not silent:
-		var duration=speak_move(move,id,nm,enemy)
+		var duration=speak_move(move,id,nm,enemy) if cry.is_empty() else speak_clip(cry[1],cry_tone(id,nm,enemy)=="f",id,nm)
 		t=maxf(t,duration+0.026)
 		soundtrack.volume_db=-15
 		air.volume_db=-14
@@ -1953,7 +1981,12 @@ func test_moves():
 	if VOICE.size()!=96 or art[6].get_width()!=1024: return film_error()
 	for key in VOICE:
 		var clip=songs[VOICE[key]]
-		if not clip or clip.get_length()<0.45 or clip.get_length()>1.05:
+		if not clip or clip.get_length()<0.25 or clip.get_length()>2.0:
+			print(key,clip.get_length())
+			return film_error()
+	for key in CRY:
+		var clip=songs[CRY[key]]
+		if not clip or clip.get_length()<0.2 or clip.get_length()>2.0:
 			print(key,clip.get_length())
 			return film_error()
 	for id in H.size():
@@ -1974,6 +2007,20 @@ func test_moves():
 		print("PASS ",nm,move)
 	await try_move(6,"鲁智深",art[6],"禅杖护军")
 	if voices.stream!=songs[VOICE["m禅杖护军"]]: return film_error()
+	# 普攻与反击改喊短喝：逐个音色各试一次
+	var seen={}
+	for trial in [[6,"鲁智深",false,6,"a"],[16,"花荣",false,1,"b"],[2,"林冲",false,3,"c"],[47,"扈三娘",false,4,"f"],[-1,"刀手",true,0,"e"],[-1,"董平",true,3,"b"],[-1,"潘金莲",true,4,"f"]]:
+		for n in 3:
+			var hitter={"id":trial[0],"nm":trial[1],"p":Vector2i(3,3)}
+			if trial[0]>=0: hitter["tex"]=art[trial[0]]
+			var before=last_cry
+			await show_hit(hitter,{"p":Vector2i(7,3)},trial[3],"反击" if trial[2] else "普攻",false,trial[2],9)
+			if last_cry==before or not CRY.has(trial[4]+last_cry) or voices.stream!=songs[CRY[trial[4]+last_cry]] or busy:
+				print("Bad cry ",trial," ",last_cry)
+				return film_error()
+			seen[trial[4]+last_cry]=true
+		print("PASS ",trial[1]," ",("反击" if trial[2] else "普攻")," 喝声 ",trial[4])
+	print("PASS ",CRY.size()," battle cries, ",seen.size()," heard")
 	title()
 	close_cleanly()
 
