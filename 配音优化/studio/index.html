@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>梁山配音棚</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{
+    --bg:#0e2022;--panel:#14292b;--raise:#1a3537;--line:#2b4a4b;
+    --paper:#f7e9ca;--dim:#9db1aa;--gold:#f2ca81;--red:#cf4d3d;--jade:#3aa08d;
+    --ui:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    --song:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--paper);font:15px/1.6 var(--ui);display:flex;flex-direction:column}
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .seal{width:38px;height:38px;border-radius:6px;background:var(--red);color:#fff3db;font:700 22px/38px var(--song);text-align:center}
+  .brand h1{margin:0;font:700 19px/1.2 var(--song);letter-spacing:.12em}
+  .brand p{margin:2px 0 0;color:var(--dim);font-size:13px}
+  .top-actions{display:flex;align-items:center;gap:12px}
+  .dirty{color:var(--gold);font-size:13px}
+  .btn{padding:8px 16px;border-radius:6px;border:1px solid var(--line);background:var(--raise)}
+  .btn:hover{border-color:var(--dim)}
+  .btn.gold{background:var(--gold);border-color:var(--gold);color:#1d2a2b;font-weight:700}
+  .btn.gold:hover{filter:brightness(1.07)}
+  .btn:disabled{opacity:.5;cursor:default}
+
+  .layout{flex:1;min-height:0;display:grid;grid-template-columns:330px 1fr}
+  aside{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:var(--panel)}
+  .tools{padding:12px 12px 8px;border-bottom:1px solid var(--line)}
+  #q{width:100%;padding:8px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg)}
+  #q::placeholder{color:var(--dim)}
+  .chips{display:flex;gap:6px;margin-top:8px}
+  .chip{flex:1;padding:5px 0;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--dim);font-size:13px}
+  .chip[aria-pressed=true]{background:var(--jade);border-color:var(--jade);color:#fff}
+  #list{flex:1;overflow:auto;padding-bottom:24px}
+  .group{position:sticky;top:0;z-index:1;margin:0;padding:10px 14px 6px;background:var(--panel);color:var(--gold);font-size:13px;font-weight:400;display:flex;justify-content:space-between;gap:8px}
+  .group small{color:var(--dim)}
+  .row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;width:100%;padding:7px 14px;border:0;border-left:3px solid transparent;background:transparent;text-align:left}
+  .row:hover{background:var(--raise)}
+  .row[aria-current=true]{background:var(--raise);border-left-color:var(--gold)}
+  .row .t{font:17px/1.3 var(--song)}
+  .row .w{color:var(--dim);font-size:12px}
+  .tag{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+  .tag.mine{border-color:var(--gold);color:var(--gold)}
+  .empty{padding:24px 14px;color:var(--dim)}
+
+  main{overflow:auto;padding:32px 40px 48px}
+  .stage{max-width:820px;margin:0 auto}
+  .meta{margin:0;color:var(--gold);font-size:14px;letter-spacing:.08em}
+  .line{margin:6px 0 8px;font:700 clamp(44px,7vw,84px)/1.15 var(--song);letter-spacing:.06em;overflow-wrap:anywhere}
+  .hint{margin:0;color:var(--dim)}
+
+  .rec{margin:30px 0 26px;padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:grid;grid-template-columns:auto 1fr;gap:8px 22px;align-items:center}
+  .recbtn{grid-row:span 2;width:132px;height:132px;border-radius:50%;border:3px solid var(--red);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:700}
+  .recbtn .dot{width:34px;height:34px;border-radius:50%;background:var(--red);transition:border-radius .12s,transform .12s}
+  .recbtn:hover{background:rgba(207,77,61,.12)}
+  .recbtn.on{background:var(--red);color:#fff}
+  .recbtn.on .dot{border-radius:6px;background:#fff;transform:scale(.8)}
+  .recbtn.busy{border-color:var(--line);color:var(--dim)}
+  .recbtn.busy .dot{background:var(--line)}
+  .state{font-size:18px}
+  .meter{height:10px;border-radius:5px;background:var(--bg);overflow:hidden;border:1px solid var(--line)}
+  .meter i{display:block;height:100%;background:var(--jade);transform-origin:left;transform:scaleX(0)}
+  .meter i.hot{background:var(--red)}
+  .note{grid-column:2;margin:0;color:var(--dim);font-size:13px}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .card{padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:flex;flex-direction:column;gap:10px}
+  .card.used{border-color:var(--gold)}
+  .card h3{margin:0;font-size:15px;display:flex;justify-content:space-between;align-items:baseline}
+  .card h3 small{color:var(--dim);font-weight:400;font-variant-numeric:tabular-nums}
+  .card p{margin:0;color:var(--dim);font-size:13px}
+  .play{padding:9px 0;border-radius:6px;border:1px solid var(--jade);background:transparent;color:var(--jade)}
+  .play:hover{background:rgba(58,160,141,.14)}
+  .play.on{background:var(--jade);color:#fff}
+  .play:disabled{border-color:var(--line);color:var(--dim);cursor:default;background:transparent}
+  .field{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--dim)}
+  .field select{padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--paper)}
+  .pick{display:flex;align-items:center;gap:8px;font-size:14px}
+  .pick input{accent-color:var(--gold);width:16px;height:16px}
+  .link{padding:0;border:0;background:none;color:var(--dim);font-size:13px;text-decoration:underline;align-self:flex-start}
+  .link:hover{color:var(--red)}
+
+  .nav{margin-top:26px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .keys{margin-left:auto;color:var(--dim);font-size:13px}
+  kbd{padding:1px 6px;border:1px solid var(--line);border-radius:4px;background:var(--panel);font:12px var(--ui)}
+
+  #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);max-width:min(640px,90vw);padding:11px 18px;border-radius:8px;background:#f7e9ca;color:#16282a;box-shadow:0 6px 24px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s}
+  #toast.show{opacity:1}
+  #toast.bad{background:var(--red);color:#fff}
+
+  @media (max-width:820px){
+    .layout{grid-template-columns:1fr;grid-template-rows:38vh 1fr}
+    aside{border-right:0;border-bottom:1px solid var(--line)}
+    main{padding:20px 16px 40px}
+    .rec{grid-template-columns:1fr;justify-items:center;text-align:center}
+    .recbtn{grid-row:auto}
+    .meter{width:100%}
+    .top{flex-wrap:wrap}
+    .note{grid-column:1}
+    .keys{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="seal" aria-hidden="true">声</span>
+    <div><h1>梁山配音棚</h1><p id="progress">正在读取台词…</p></div>
+  </div>
+  <div class="top-actions">
+    <span id="dirty" class="dirty" hidden>有改动还没进游戏</span>
+    <button id="apply" class="btn gold">应用到游戏</button>
+  </div>
+</header>
+<div class="layout">
+  <aside>
+    <div class="tools">
+      <input id="q" type="search" placeholder="搜招名或人物，例如 鲁智深" aria-label="搜索台词">
+      <div class="chips" role="group" aria-label="筛选">
+        <button class="chip" data-f="all" aria-pressed="true">全部</button>
+        <button class="chip" data-f="todo" aria-pressed="false">没录的</button>
+        <button class="chip" data-f="done" aria-pressed="false">录过的</button>
+      </div>
+    </div>
+    <nav id="list" aria-label="台词列表"></nav>
+  </aside>
+  <main><div class="stage" id="stage"></div></main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const TONE_HINT={
+  a:"粗声大气，胸腔发力，一口气砸出来",
+  b:"清亮干脆，带点少年意气",
+  c:"沉稳有力，不急不躁",
+  f:"利落明亮，短促有劲",
+  g:"泼辣爽利，中气十足",
+  e:"凶狠粗哑，恶声恶气",
+};
+const GROUPS=[
+  ["cry","普攻 / 反击喝声","战斗里最常听到"],
+  ["skill","绝技报招",""],
+  ["army","军阵专技与军令",""],
+  ["unused","旧普攻招名","游戏里已不用，可以不录"],
+];
+const PITCH=[[-4,"低 4 档（最粗）"],[-3,"低 3 档"],[-2,"低 2 档"],[-1,"低 1 档"],[0,"原声"],[1,"高 1 档"],[2,"高 2 档"],[3,"高 3 档"],[4,"高 4 档（最尖）"]];
+
+let lines=[],byClip={},cur=null,filter="all",query="",dirty=false;
+let audio=null,playingBtn=null;
+let stream=null,actx=null,analyser=null,buf=null,mr=null,chunks=[];
+let recState="idle",recClip=null,t0=0,stopTimer=0,hot=false,toastTimer=0;
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const groupName=g=>GROUPS.find(x=>x[0]===g)[1];
+
+function toast(msg,bad){
+  const t=$("toast");t.textContent=msg;t.className="show"+(bad?" bad":"");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.className="",bad?6500:4200);
+}
+async function call(path,opts){
+  const r=await fetch(path,opts);
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error||("请求失败（"+r.status+"）"));
+  return j;
+}
+const post=(path,body,type)=>call(path,{method:"POST",headers:Object.assign({"X-Studio":"1"},type?{"Content-Type":type}:{}),body});
+
+function who(l){
+  if(l.kind==="cry")return l.voice;
+  const lady=l.key[0]==="f"&&!/主角|扈三娘|孙二娘|顾大嫂/.test(l.who);
+  return l.who+(lady?" · 女声":"");
+}
+function ordered(){
+  const show=l=>{
+    if(l.clip===cur)return true;
+    if(filter==="todo"&&l.take)return false;
+    if(filter==="done"&&!l.take)return false;
+    return !query||(l.text+who(l)+l.voice).includes(query);
+  };
+  return GROUPS.map(g=>[g,lines.filter(l=>l.group===g[0]&&show(l))]).filter(x=>x[1].length);
+}
+function flat(){return ordered().flatMap(x=>x[1])}
+
+function renderTop(){
+  const real=lines.filter(l=>l.group!=="unused");
+  $("progress").textContent=`已录 ${real.filter(l=>l.take).length} / ${real.length} 句，没录的用 AI 版`;
+  $("dirty").hidden=!dirty;
+}
+function renderList(){
+  const groups=ordered();
+  if(!groups.length){$("list").innerHTML='<p class="empty">没有符合条件的台词。</p>';return}
+  $("list").innerHTML=groups.map(([g,rows])=>{
+    const all=lines.filter(l=>l.group===g[0]);
+    return `<h2 class="group"><span>${g[1]}${g[2]?`<small>　${g[2]}</small>`:""}</span><small>${all.filter(l=>l.take).length}/${all.length}</small></h2>`+
+      rows.map(l=>`<button class="row" data-clip="${l.clip}" aria-current="${l.clip===cur}"><span class="t">${esc(l.text)}！</span><span class="w">${esc(who(l))}</span><span class="tag ${l.take&&l.use==="mine"?"mine":""}">${l.take?(l.use==="mine"?"自录":"已录·用AI"):"AI"}</span></button>`).join("");
+  }).join("");
+}
+function pitchFor(l){return l.take?l.take.pitch:parseInt(localStorage.getItem("pitch_"+l.tone)||"0",10)||0}
+
+function renderStage(){
+  const l=byClip[cur];
+  if(!l){$("stage").innerHTML="";return}
+  const p=pitchFor(l),t=l.take;
+  $("stage").innerHTML=`
+    <p class="meta">${groupName(l.group)} · ${esc(who(l))}${l.kind==="move"?" · "+esc(l.voice)+"音色":""}</p>
+    <h2 class="line">${esc(l.text)}！</h2>
+    <p class="hint">${TONE_HINT[l.tone]||""}。尽量一秒以内喊完。</p>
+    <div class="rec">
+      <button id="recBtn" class="recbtn" aria-pressed="false"><span class="dot"></span><span id="recWord">录音</span></button>
+      <div class="state" id="recLabel">按空格开始，喊完再按一次</div>
+      <div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
+      <p class="note">前后的空白、底噪会自动处理，音量会对齐到和其他台词一样。重录会覆盖上一条。</p>
+    </div>
+    <div class="cards">
+      <section class="card ${l.use==="mine"?"used":""}">
+        <h3>我的录音 <small>${t?t.seconds.toFixed(2)+" 秒":"还没录"}</small></h3>
+        <button class="play" data-play="mine" ${t?"":"disabled"}>▶ 试听</button>
+        <label class="field">变声
+          <select id="pitch" aria-label="变声">${PITCH.map(([v,n])=>`<option value="${v}" ${v===p?"selected":""}>${n}</option>`).join("")}</select>
+        </label>
+        <label class="pick"><input type="radio" name="use" value="mine" ${l.use==="mine"?"checked":""} ${t?"":"disabled"}> 游戏里用这条</label>
+        ${t?'<button class="link" id="del">删掉这条录音</button>':'<p>录好后默认就用你的声音。</p>'}
+      </section>
+      <section class="card ${l.use==="ai"?"used":""}">
+        <h3>AI 版 <small>${l.ai_seconds.toFixed(2)} 秒</small></h3>
+        <button class="play" data-play="ai">▶ 试听</button>
+        <label class="pick"><input type="radio" name="use" value="ai" ${l.use==="ai"?"checked":""}> 游戏里用这条</label>
+        <p>可以先听一遍找感觉。</p>
+      </section>
+      ${l.orig?`<section class="card">
+        <h3>最早的机器人声</h3>
+        <button class="play" data-play="orig">▶ 试听</button>
+        <p>只供对比，游戏里已经换掉了。</p>
+      </section>`:""}
+    </div>
+    <div class="nav">
+      <button class="btn" id="prev">↑ 上一句</button>
+      <button class="btn" id="next">下一句 ↓</button>
+      <span class="keys"><kbd>空格</kbd> 录音　<kbd>↑</kbd><kbd>↓</kbd> 换句　<kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 试听</span>
+    </div>`;
+  $("recBtn").onclick=toggleRec;
+  $("prev").onclick=()=>step(-1);
+  $("next").onclick=()=>step(1);
+  $("pitch").onchange=changePitch;
+  document.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>play(b.dataset.play));
+  document.querySelectorAll("input[name=use]").forEach(r=>r.onchange=()=>mutate(`/api/use?clip=${l.clip}&v=${r.value}`));
+  if($("del"))$("del").onclick=()=>{if(confirm(`删掉「${l.text}」的录音？游戏里会改回 AI 版。`))mutate(`/api/delete?clip=${l.clip}`)};
+  recUI();
+}
+function renderAll(){renderTop();renderList();renderStage()}
+
+function merge(d){
+  const i=lines.findIndex(x=>x.clip===d.line.clip);
+  lines[i]=d.line;byClip[d.line.clip]=d.line;dirty=d.dirty;
+}
+async function mutate(path){
+  try{merge(await post(path));renderAll()}catch(e){toast(e.message,true);renderAll()}
+}
+function select(clip){
+  if(recState!=="idle"||!byClip[clip])return;
+  stopPlay();cur=clip;renderList();renderStage();
+  const row=document.querySelector(`.row[data-clip="${clip}"]`);
+  if(row)row.scrollIntoView({block:"nearest"});
+}
+function step(d){
+  const v=flat(),i=v.findIndex(l=>l.clip===cur);
+  if(v[i+d])select(v[i+d].clip);
+}
+
+function stopPlay(){
+  if(audio){audio.onended=audio.onerror=null;audio.pause();audio=null}
+  if(playingBtn){playingBtn.classList.remove("on");playingBtn=null}
+}
+function play(kind){
+  const l=byClip[cur];
+  if(!l||recState!=="idle"||(kind==="mine"&&!l.take)||(kind==="orig"&&!l.orig))return;
+  stopPlay();
+  audio=new Audio(`/a/${kind}/${l.clip}.ogg?t=${kind==="mine"?l.take.ts:0}`);
+  playingBtn=document.querySelector(`[data-play="${kind}"]`);
+  if(playingBtn)playingBtn.classList.add("on");
+  audio.onended=stopPlay;
+  audio.onerror=()=>{stopPlay();toast("这条放不出来",true)};
+  audio.play().catch(()=>{});
+}
+
+async function changePitch(e){
+  const l=byClip[cur],v=parseInt(e.target.value,10);
+  localStorage.setItem("pitch_"+l.tone,v);
+  if(!l.take)return;
+  try{merge(await post(`/api/pitch?clip=${l.clip}&pitch=${v}`));renderAll();play("mine")}
+  catch(err){toast(err.message,true);renderAll()}
+}
+
+async function ensureMic(){
+  if(stream)return;
+  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}});
+  actx=new (window.AudioContext||window.webkitAudioContext)();
+  analyser=actx.createAnalyser();analyser.fftSize=1024;buf=new Float32Array(analyser.fftSize);
+  actx.createMediaStreamSource(stream).connect(analyser);
+  if(actx.state==="suspended")await actx.resume();
+}
+function micError(e){
+  const m=e&&e.name==="NotAllowedError"?"麦克风被拦住了。如果这是 Claude 里的内置浏览器，请改用 Chrome 或 Edge 打开 "+location.origin+"；否则点地址栏左边的图标，把麦克风改成允许。"
+    :e&&e.name==="NotFoundError"?"没找到麦克风，插好之后再试。"
+    :"麦克风打不开："+(e&&e.message||e);
+  toast(m,true);
+}
+async function toggleRec(){
+  if(recState==="recording")return stopRec();
+  if(recState!=="idle"||!cur)return;
+  if(!navigator.mediaDevices||!window.MediaRecorder){toast("这个窗口录不了音，请用 Chrome 或 Edge 打开 "+location.origin,true);return}
+  stopPlay();
+  recState="busy";recUI();
+  try{await ensureMic()}catch(e){recState="idle";recUI();micError(e);return}
+  chunks=[];hot=false;recClip=cur;
+  mr=new MediaRecorder(stream);
+  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  mr.onstop=upload;
+  mr.start();
+  recState="recording";t0=performance.now();
+  stopTimer=setTimeout(stopRec,6000);
+  recUI();
+}
+function stopRec(){
+  if(recState!=="recording")return;
+  clearTimeout(stopTimer);
+  recState="busy";recUI();
+  setTimeout(()=>{try{mr.stop()}catch(e){recState="idle";recUI()}},150);  // 多录一点点，免得尾音被掐
+}
+async function upload(){
+  const l=byClip[recClip],type=mr.mimeType||"audio/webm";
+  try{
+    const d=await post(`/api/take?clip=${l.clip}&pitch=${pitchFor(l)}`,new Blob(chunks,{type}),type);
+    merge(d);recState="idle";renderAll();
+    const s=d.line.take.seconds;
+    if(hot)toast("有点爆音，离麦克风远一点再录会更干净");
+    else if(s>1.3)toast(`这句有 ${s.toFixed(1)} 秒，偏长，游戏里的出招演出会跟着变慢`);
+    play("mine");
+  }catch(e){recState="idle";recUI();toast(e.message,true)}
+}
+function recUI(){
+  const b=$("recBtn");if(!b)return;
+  b.classList.toggle("on",recState==="recording");
+  b.classList.toggle("busy",recState==="busy");
+  b.setAttribute("aria-pressed",recState==="recording");
+  $("recWord").textContent=recState==="recording"?"停止":recState==="busy"?"处理中":"录音";
+  if(recState==="idle")$("recLabel").textContent=byClip[cur]&&byClip[cur].take?"按空格重录，喊完再按一次":"按空格开始，喊完再按一次";
+  if(recState==="busy")$("recLabel").textContent="正在处理…";
+}
+function meterLoop(){
+  requestAnimationFrame(meterLoop);
+  if(!analyser)return;
+  analyser.getFloatTimeDomainData(buf);
+  let p=0;for(let i=0;i<buf.length;i++){const a=Math.abs(buf[i]);if(a>p)p=a}
+  const fill=$("meterFill");
+  if(fill){
+    const w=Math.max(0,Math.min(1,(20*Math.log10(p+1e-6)+54)/54));
+    fill.style.transform=`scaleX(${w.toFixed(3)})`;fill.classList.toggle("hot",p>0.97);
+  }
+  if(recState==="recording"){
+    if(p>0.985)hot=true;
+    const el=$("recLabel");if(el)el.textContent=`录音中 ${((performance.now()-t0)/1000).toFixed(1)} 秒，喊完按空格`;
+  }
+}
+
+$("list").addEventListener("click",e=>{const r=e.target.closest(".row");if(r)select(r.dataset.clip)});
+$("q").addEventListener("input",e=>{query=e.target.value.trim();renderList()});
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
+  filter=c.dataset.f;
+  document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));
+  renderList();
+});
+$("apply").onclick=async()=>{
+  const b=$("apply");b.disabled=true;b.textContent="正在写入…";
+  try{
+    const r=await post("/api/apply");
+    dirty=false;renderTop();
+    const g=r.game?"导出版游戏包也已更新。":"在 Godot 里按 F5 就能听到。";
+    toast(`已写进工程：自己录的 ${r.project.mine} 句，AI ${r.project.ai} 句。${g}`);
+  }catch(e){toast(e.message,true)}
+  b.disabled=false;b.textContent="应用到游戏";
+};
+document.addEventListener("keydown",e=>{
+  const tag=e.target.tagName;
+  if(tag==="INPUT"&&e.target.type!=="radio"||tag==="SELECT"||tag==="TEXTAREA"||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.code==="Space"){
+    e.preventDefault();
+    if(document.activeElement&&document.activeElement.tagName==="BUTTON")document.activeElement.blur();
+    if(!e.repeat)toggleRec();
+  }else if(e.key==="ArrowDown"){e.preventDefault();step(1)}
+  else if(e.key==="ArrowUp"){e.preventDefault();step(-1)}
+  else if(e.key==="1")play("mine");
+  else if(e.key==="2")play("ai");
+  else if(e.key==="3")play("orig");
+});
+document.addEventListener("keyup",e=>{if(e.code==="Space"&&e.target.tagName==="BUTTON")e.preventDefault()});
+
+(async()=>{
+  try{
+    const d=await call("/api/lines");
+    lines=d.lines;dirty=d.dirty;byClip=Object.fromEntries(lines.map(l=>[l.clip,l]));
+    const first=flat().find(l=>!l.take)||flat()[0];
+    cur=first?first.clip:null;
+    renderAll();meterLoop();
+  }catch(e){$("progress").textContent="读不到台词表";toast(e.message,true)}
+})();
+</script>
+</body>
+</html>

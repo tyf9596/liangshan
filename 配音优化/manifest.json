@@ -1,0 +1,1362 @@
+[
+ {
+  "key": "m回风斩",
+  "text": "回风斩",
+  "clip": "move000",
+  "tone": "b",
+  "who": "男主角",
+  "kind": "move",
+  "seconds": 0.648,
+  "voice": "少年"
+ },
+ {
+  "key": "m偃月断流",
+  "text": "偃月断流",
+  "clip": "move001",
+  "tone": "a",
+  "who": "关胜",
+  "kind": "move",
+  "seconds": 0.749,
+  "voice": "猛将"
+ },
+ {
+  "key": "m寒星一点",
+  "text": "寒星一点",
+  "clip": "move002",
+  "tone": "c",
+  "who": "林冲",
+  "kind": "move",
+  "seconds": 0.788,
+  "voice": "儒将"
+ },
+ {
+  "key": "m霹雳崩山",
+  "text": "霹雳崩山",
+  "clip": "move003",
+  "tone": "a",
+  "who": "秦明",
+  "kind": "move",
+  "seconds": 0.827,
+  "voice": "猛将"
+ },
+ {
+  "key": "m铁壁连环",
+  "text": "铁壁连环",
+  "clip": "move004",
+  "tone": "a",
+  "who": "呼延灼",
+  "kind": "move",
+  "seconds": 0.895,
+  "voice": "猛将"
+ },
+ {
+  "key": "m双龙出海",
+  "text": "双龙出海",
+  "clip": "move005",
+  "tone": "b",
+  "who": "董平",
+  "kind": "move",
+  "seconds": 0.799,
+  "voice": "少年"
+ },
+ {
+  "key": "m倒拔垂杨柳",
+  "text": "倒拔垂杨柳",
+  "clip": "move006",
+  "tone": "a",
+  "who": "鲁智深",
+  "kind": "move",
+  "seconds": 0.951,
+  "voice": "猛将"
+ },
+ {
+  "key": "m玉环鸳鸯步",
+  "text": "玉环鸳鸯步",
+  "clip": "move007",
+  "tone": "a",
+  "who": "武松",
+  "kind": "move",
+  "seconds": 0.99,
+  "voice": "猛将"
+ },
+ {
+  "key": "m盘龙棍",
+  "text": "盘龙棍",
+  "clip": "move008",
+  "tone": "b",
+  "who": "史进",
+  "kind": "move",
+  "seconds": 0.663,
+  "voice": "少年"
+ },
+ {
+  "key": "m八门伏阵",
+  "text": "八门伏阵",
+  "clip": "move009",
+  "tone": "c",
+  "who": "朱武",
+  "kind": "move",
+  "seconds": 0.752,
+  "voice": "儒将"
+ },
+ {
+  "key": "m飞檐摘星",
+  "text": "飞檐摘星",
+  "clip": "move010",
+  "tone": "b",
+  "who": "时迁",
+  "kind": "move",
+  "seconds": 0.742,
+  "voice": "少年"
+ },
+ {
+  "key": "m杏林春暖",
+  "text": "杏林春暖",
+  "clip": "move011",
+  "tone": "c",
+  "who": "安道全",
+  "kind": "move",
+  "seconds": 0.756,
+  "voice": "儒将"
+ },
+ {
+  "key": "m及时雨",
+  "text": "及时雨",
+  "clip": "move012",
+  "tone": "c",
+  "who": "宋江",
+  "kind": "move",
+  "seconds": 0.533,
+  "voice": "儒将"
+ },
+ {
+  "key": "m麒麟破阵",
+  "text": "麒麟破阵",
+  "clip": "move013",
+  "tone": "a",
+  "who": "卢俊义",
+  "kind": "move",
+  "seconds": 0.824,
+  "voice": "猛将"
+ },
+ {
+  "key": "m七星借势",
+  "text": "七星借势",
+  "clip": "move014",
+  "tone": "c",
+  "who": "吴用",
+  "kind": "move",
+  "seconds": 0.708,
+  "voice": "儒将"
+ },
+ {
+  "key": "m五雷天罡",
+  "text": "五雷天罡",
+  "clip": "move015",
+  "tone": "c",
+  "who": "公孙胜",
+  "kind": "move",
+  "seconds": 0.789,
+  "voice": "儒将"
+ },
+ {
+  "key": "m百步穿杨",
+  "text": "百步穿杨",
+  "clip": "move016",
+  "tone": "b",
+  "who": "花荣",
+  "kind": "move",
+  "seconds": 0.709,
+  "voice": "少年"
+ },
+ {
+  "key": "m丹书护众",
+  "text": "丹书护众",
+  "clip": "move017",
+  "tone": "c",
+  "who": "柴进",
+  "kind": "move",
+  "seconds": 0.701,
+  "voice": "儒将"
+ },
+ {
+  "key": "m飞刀落雁",
+  "text": "飞刀落雁",
+  "clip": "move018",
+  "tone": "c",
+  "who": "李应",
+  "kind": "move",
+  "seconds": 0.697,
+  "voice": "儒将"
+ },
+ {
+  "key": "m长髯拂阵",
+  "text": "长髯拂阵",
+  "clip": "move019",
+  "tone": "a",
+  "who": "朱仝",
+  "kind": "move",
+  "seconds": 0.79,
+  "voice": "猛将"
+ },
+ {
+  "key": "m飞石问路",
+  "text": "飞石问路",
+  "clip": "move020",
+  "tone": "b",
+  "who": "张清",
+  "kind": "move",
+  "seconds": 0.754,
+  "voice": "少年"
+ },
+ {
+  "key": "m青面断刃",
+  "text": "青面断刃",
+  "clip": "move021",
+  "tone": "a",
+  "who": "杨志",
+  "kind": "move",
+  "seconds": 0.878,
+  "voice": "猛将"
+ },
+ {
+  "key": "m钩镰卸甲",
+  "text": "钩镰卸甲",
+  "clip": "move022",
+  "tone": "c",
+  "who": "徐宁",
+  "kind": "move",
+  "seconds": 0.713,
+  "voice": "儒将"
+ },
+ {
+  "key": "m开山裂石",
+  "text": "开山裂石",
+  "clip": "move023",
+  "tone": "a",
+  "who": "索超",
+  "kind": "move",
+  "seconds": 0.82,
+  "voice": "猛将"
+ },
+ {
+  "key": "m神行八百",
+  "text": "神行八百",
+  "clip": "move024",
+  "tone": "b",
+  "who": "戴宗",
+  "kind": "move",
+  "seconds": 0.854,
+  "voice": "少年"
+ },
+ {
+  "key": "m斩夜火",
+  "text": "斩夜火",
+  "clip": "move025",
+  "tone": "a",
+  "who": "刘唐",
+  "kind": "move",
+  "seconds": 0.766,
+  "voice": "猛将"
+ },
+ {
+  "key": "m旋风双斧",
+  "text": "旋风双斧",
+  "clip": "move026",
+  "tone": "a",
+  "who": "李逵",
+  "kind": "move",
+  "seconds": 0.935,
+  "voice": "猛将"
+ },
+ {
+  "key": "m横江破浪",
+  "text": "横江破浪",
+  "clip": "move027",
+  "tone": "a",
+  "who": "穆弘",
+  "kind": "move",
+  "seconds": 0.835,
+  "voice": "猛将"
+ },
+ {
+  "key": "m虎跃长街",
+  "text": "虎跃长街",
+  "clip": "move028",
+  "tone": "a",
+  "who": "雷横",
+  "kind": "move",
+  "seconds": 0.848,
+  "voice": "猛将"
+ },
+ {
+  "key": "m龙游浅滩",
+  "text": "龙游浅滩",
+  "clip": "move029",
+  "tone": "c",
+  "who": "李俊",
+  "kind": "move",
+  "seconds": 0.728,
+  "voice": "儒将"
+ },
+ {
+  "key": "m逆水拒舟",
+  "text": "逆水拒舟",
+  "clip": "move030",
+  "tone": "a",
+  "who": "阮小二",
+  "kind": "move",
+  "seconds": 0.93,
+  "voice": "猛将"
+ },
+ {
+  "key": "m江心火",
+  "text": "江心火",
+  "clip": "move031",
+  "tone": "a",
+  "who": "张横",
+  "kind": "move",
+  "seconds": 0.81,
+  "voice": "猛将"
+ },
+ {
+  "key": "m水底擒蛟",
+  "text": "水底擒蛟",
+  "clip": "move032",
+  "tone": "b",
+  "who": "阮小五",
+  "kind": "move",
+  "seconds": 0.865,
+  "voice": "少年"
+ },
+ {
+  "key": "m白浪翻身",
+  "text": "白浪翻身",
+  "clip": "move033",
+  "tone": "b",
+  "who": "张顺",
+  "kind": "move",
+  "seconds": 0.761,
+  "voice": "少年"
+ },
+ {
+  "key": "m渔歌惊涛",
+  "text": "渔歌惊涛",
+  "clip": "move034",
+  "tone": "b",
+  "who": "阮小七",
+  "kind": "move",
+  "seconds": 0.706,
+  "voice": "少年"
+ },
+ {
+  "key": "m关索截路",
+  "text": "关索截路",
+  "clip": "move035",
+  "tone": "a",
+  "who": "杨雄",
+  "kind": "move",
+  "seconds": 0.799,
+  "voice": "猛将"
+ },
+ {
+  "key": "m舍身一跃",
+  "text": "舍身一跃",
+  "clip": "move036",
+  "tone": "b",
+  "who": "石秀",
+  "kind": "move",
+  "seconds": 0.866,
+  "voice": "少年"
+ },
+ {
+  "key": "m伏虎双叉",
+  "text": "伏虎双叉",
+  "clip": "move037",
+  "tone": "b",
+  "who": "解珍",
+  "kind": "move",
+  "seconds": 0.771,
+  "voice": "少年"
+ },
+ {
+  "key": "m倒钩藏锋",
+  "text": "倒钩藏锋",
+  "clip": "move038",
+  "tone": "b",
+  "who": "解宝",
+  "kind": "move",
+  "seconds": 0.7,
+  "voice": "少年"
+ },
+ {
+  "key": "m燕返巧摔",
+  "text": "燕返巧摔",
+  "clip": "move039",
+  "tone": "b",
+  "who": "燕青",
+  "kind": "move",
+  "seconds": 0.833,
+  "voice": "少年"
+ },
+ {
+  "key": "m镇岳剑",
+  "text": "镇岳剑",
+  "clip": "move040",
+  "tone": "a",
+  "who": "黄信",
+  "kind": "move",
+  "seconds": 0.588,
+  "voice": "猛将"
+ },
+ {
+  "key": "m乌金鞭",
+  "text": "乌金鞭",
+  "clip": "move041",
+  "tone": "a",
+  "who": "孙立",
+  "kind": "move",
+  "seconds": 0.684,
+  "voice": "猛将"
+ },
+ {
+  "key": "m摩云展翼",
+  "text": "摩云展翼",
+  "clip": "move042",
+  "tone": "b",
+  "who": "欧鹏",
+  "kind": "move",
+  "seconds": 0.752,
+  "voice": "少年"
+ },
+ {
+  "key": "m锁链回环",
+  "text": "锁链回环",
+  "clip": "move043",
+  "tone": "a",
+  "who": "邓飞",
+  "kind": "move",
+  "seconds": 0.94,
+  "voice": "猛将"
+ },
+ {
+  "key": "m豹走林间",
+  "text": "豹走林间",
+  "clip": "move044",
+  "tone": "b",
+  "who": "杨林",
+  "kind": "move",
+  "seconds": 0.718,
+  "voice": "少年"
+ },
+ {
+  "key": "m赤戟穿云",
+  "text": "赤戟穿云",
+  "clip": "move045",
+  "tone": "b",
+  "who": "吕方",
+  "kind": "move",
+  "seconds": 0.778,
+  "voice": "少年"
+ },
+ {
+  "key": "m银戟照雪",
+  "text": "银戟照雪",
+  "clip": "move046",
+  "tone": "b",
+  "who": "郭盛",
+  "kind": "move",
+  "seconds": 0.787,
+  "voice": "少年"
+ },
+ {
+  "key": "f红绵套索",
+  "text": "红绵套索",
+  "clip": "move047",
+  "tone": "f",
+  "who": "扈三娘",
+  "kind": "move",
+  "seconds": 0.79,
+  "voice": "女侠"
+ },
+ {
+  "key": "m重锋落地",
+  "text": "重锋落地",
+  "clip": "move048",
+  "tone": "a",
+  "who": "鲍旭",
+  "kind": "move",
+  "seconds": 0.848,
+  "voice": "猛将"
+ },
+ {
+  "key": "m飞刀连珠",
+  "text": "飞刀连珠",
+  "clip": "move049",
+  "tone": "a",
+  "who": "项充",
+  "kind": "move",
+  "seconds": 0.84,
+  "voice": "猛将"
+ },
+ {
+  "key": "m飞标穿柳",
+  "text": "飞标穿柳",
+  "clip": "move050",
+  "tone": "b",
+  "who": "李衮",
+  "kind": "move",
+  "seconds": 0.732,
+  "voice": "少年"
+ },
+ {
+  "key": "m朴刀开畦",
+  "text": "朴刀开畦",
+  "clip": "move051",
+  "tone": "c",
+  "who": "张青",
+  "kind": "move",
+  "seconds": 0.727,
+  "voice": "儒将"
+ },
+ {
+  "key": "f十字迷香",
+  "text": "十字迷香",
+  "clip": "move052",
+  "tone": "g",
+  "who": "孙二娘",
+  "kind": "move",
+  "seconds": 0.845,
+  "voice": "大嫂"
+ },
+ {
+  "key": "f双刀破狱",
+  "text": "双刀破狱",
+  "clip": "move053",
+  "tone": "g",
+  "who": "顾大嫂",
+  "kind": "move",
+  "seconds": 0.831,
+  "voice": "大嫂"
+ },
+ {
+  "key": "m混元风雷",
+  "text": "混元风雷",
+  "clip": "move054",
+  "tone": "a",
+  "who": "樊瑞",
+  "kind": "move",
+  "seconds": 0.91,
+  "voice": "猛将"
+ },
+ {
+  "key": "m霹雳弦",
+  "text": "霹雳弦",
+  "clip": "move055",
+  "tone": "b",
+  "who": "军阵·弓",
+  "kind": "move",
+  "seconds": 0.577,
+  "voice": "少年"
+ },
+ {
+  "key": "m穿杨双发",
+  "text": "穿杨双发",
+  "clip": "move056",
+  "tone": "b",
+  "who": "军阵·弓",
+  "kind": "move",
+  "seconds": 0.76,
+  "voice": "少年"
+ },
+ {
+  "key": "m回马枪",
+  "text": "回马枪",
+  "clip": "move057",
+  "tone": "a",
+  "who": "军阵·骑",
+  "kind": "move",
+  "seconds": 0.638,
+  "voice": "猛将"
+ },
+ {
+  "key": "m青龙破阵",
+  "text": "青龙破阵",
+  "clip": "move058",
+  "tone": "a",
+  "who": "军阵·骑",
+  "kind": "move",
+  "seconds": 0.925,
+  "voice": "猛将"
+ },
+ {
+  "key": "m禅杖护军",
+  "text": "禅杖护军",
+  "clip": "move059",
+  "tone": "a",
+  "who": "军阵·步",
+  "kind": "move",
+  "seconds": 0.98,
+  "voice": "猛将"
+ },
+ {
+  "key": "m玉环连踢",
+  "text": "玉环连踢",
+  "clip": "move060",
+  "tone": "a",
+  "who": "军阵·步",
+  "kind": "move",
+  "seconds": 0.752,
+  "voice": "猛将"
+ },
+ {
+  "key": "m伏虎索",
+  "text": "伏虎索",
+  "clip": "move061",
+  "tone": "b",
+  "who": "军阵·山",
+  "kind": "move",
+  "seconds": 0.68,
+  "voice": "少年"
+ },
+ {
+  "key": "m飞叉落石",
+  "text": "飞叉落石",
+  "clip": "move062",
+  "tone": "b",
+  "who": "军阵·山",
+  "kind": "move",
+  "seconds": 0.705,
+  "voice": "少年"
+ },
+ {
+  "key": "m翻江引渡",
+  "text": "翻江引渡",
+  "clip": "move063",
+  "tone": "c",
+  "who": "军阵·水",
+  "kind": "move",
+  "seconds": 0.714,
+  "voice": "儒将"
+ },
+ {
+  "key": "m浪里伏击",
+  "text": "浪里伏击",
+  "clip": "move064",
+  "tone": "b",
+  "who": "军阵·水",
+  "kind": "move",
+  "seconds": 0.71,
+  "voice": "少年"
+ },
+ {
+  "key": "m回风军阵",
+  "text": "回风军阵",
+  "clip": "move065",
+  "tone": "b",
+  "who": "男主角中军",
+  "kind": "move",
+  "seconds": 0.749,
+  "voice": "少年"
+ },
+ {
+  "key": "m迎风斩",
+  "text": "迎风斩",
+  "clip": "move066",
+  "tone": "a",
+  "who": "旧普攻名",
+  "kind": "move",
+  "seconds": 0.605,
+  "voice": "猛将"
+ },
+ {
+  "key": "f迎风斩",
+  "text": "迎风斩",
+  "clip": "move067",
+  "tone": "f",
+  "who": "旧普攻名",
+  "kind": "move",
+  "seconds": 0.527,
+  "voice": "女侠"
+ },
+ {
+  "key": "m追风箭",
+  "text": "追风箭",
+  "clip": "move068",
+  "tone": "a",
+  "who": "旧普攻名",
+  "kind": "move",
+  "seconds": 0.607,
+  "voice": "猛将"
+ },
+ {
+  "key": "f追风箭",
+  "text": "追风箭",
+  "clip": "move069",
+  "tone": "f",
+  "who": "旧普攻名",
+  "kind": "move",
+  "seconds": 0.563,
+  "voice": "女侠"
+ },
+ {
+  "key": "m裂地击",
+  "text": "裂地击",
+  "clip": "move070",
+  "tone": "a",
+  "who": "旧普攻名",
+  "kind": "move",
+  "seconds": 0.615,
+  "voice": "猛将"
+ },
+ {
+  "key": "f裂地击",
+  "text": "裂地击",
+  "clip": "move071",
+  "tone": "f",
+  "who": "旧普攻名",
+  "kind": "move",
+  "seconds": 0.533,
+  "voice": "女侠"
+ },
+ {
+  "key": "m突阵枪",
+  "text": "突阵枪",
+  "clip": "move072",
+  "tone": "a",
+  "who": "旧普攻名",
+  "kind": "move",
+  "seconds": 0.687,
+  "voice": "猛将"
+ },
+ {
+  "key": "f突阵枪",
+  "text": "突阵枪",
+  "clip": "move073",
+  "tone": "f",
+  "who": "旧普攻名",
+  "kind": "move",
+  "seconds": 0.561,
+  "voice": "女侠"
+ },
+ {
+  "key": "m破阵式",
+  "text": "破阵式",
+  "clip": "move074",
+  "tone": "a",
+  "who": "旧普攻名",
+  "kind": "move",
+  "seconds": 0.637,
+  "voice": "猛将"
+ },
+ {
+  "key": "f破阵式",
+  "text": "破阵式",
+  "clip": "move075",
+  "tone": "f",
+  "who": "旧普攻名",
+  "kind": "move",
+  "seconds": 0.556,
+  "voice": "女侠"
+ },
+ {
+  "key": "m回春",
+  "text": "回春",
+  "clip": "move076",
+  "tone": "a",
+  "who": "旧普攻名",
+  "kind": "move",
+  "seconds": 0.428,
+  "voice": "猛将"
+ },
+ {
+  "key": "f回春",
+  "text": "回春",
+  "clip": "move077",
+  "tone": "f",
+  "who": "旧普攻名",
+  "kind": "move",
+  "seconds": 0.382,
+  "voice": "女侠"
+ },
+ {
+  "key": "m伏魔棍",
+  "text": "伏魔棍",
+  "clip": "move078",
+  "tone": "a",
+  "who": "军令·鲁智深",
+  "kind": "move",
+  "seconds": 0.66,
+  "voice": "猛将"
+ },
+ {
+  "key": "f伏魔棍",
+  "text": "伏魔棍",
+  "clip": "move079",
+  "tone": "f",
+  "who": "旧普攻名",
+  "kind": "move",
+  "seconds": 0.573,
+  "voice": "女侠"
+ },
+ {
+  "key": "m破浪斩",
+  "text": "破浪斩",
+  "clip": "move080",
+  "tone": "a",
+  "who": "备用",
+  "kind": "move",
+  "seconds": 0.618,
+  "voice": "猛将"
+ },
+ {
+  "key": "f破浪斩",
+  "text": "破浪斩",
+  "clip": "move081",
+  "tone": "f",
+  "who": "备用",
+  "kind": "move",
+  "seconds": 0.546,
+  "voice": "女侠"
+ },
+ {
+  "key": "m神臂齐射",
+  "text": "神臂齐射",
+  "clip": "move082",
+  "tone": "a",
+  "who": "军令·弓兵",
+  "kind": "move",
+  "seconds": 0.887,
+  "voice": "猛将"
+ },
+ {
+  "key": "f神臂齐射",
+  "text": "神臂齐射",
+  "clip": "move083",
+  "tone": "f",
+  "who": "军令·弓兵",
+  "kind": "move",
+  "seconds": 0.801,
+  "voice": "女侠"
+ },
+ {
+  "key": "m铁骑突阵",
+  "text": "铁骑突阵",
+  "clip": "move084",
+  "tone": "a",
+  "who": "军令·骑兵",
+  "kind": "move",
+  "seconds": 0.831,
+  "voice": "猛将"
+ },
+ {
+  "key": "f铁骑突阵",
+  "text": "铁骑突阵",
+  "clip": "move085",
+  "tone": "f",
+  "who": "军令·骑兵",
+  "kind": "move",
+  "seconds": 0.766,
+  "voice": "女侠"
+ },
+ {
+  "key": "m列盾进击",
+  "text": "列盾进击",
+  "clip": "move086",
+  "tone": "a",
+  "who": "军令·步兵",
+  "kind": "move",
+  "seconds": 0.822,
+  "voice": "猛将"
+ },
+ {
+  "key": "f列盾进击",
+  "text": "列盾进击",
+  "clip": "move087",
+  "tone": "f",
+  "who": "军令·步兵",
+  "kind": "move",
+  "seconds": 0.77,
+  "voice": "女侠"
+ },
+ {
+  "key": "m山岳崩",
+  "text": "山岳崩",
+  "clip": "move088",
+  "tone": "a",
+  "who": "军令·山兵",
+  "kind": "move",
+  "seconds": 0.705,
+  "voice": "猛将"
+ },
+ {
+  "key": "f山岳崩",
+  "text": "山岳崩",
+  "clip": "move089",
+  "tone": "f",
+  "who": "军令·山兵",
+  "kind": "move",
+  "seconds": 0.564,
+  "voice": "女侠"
+ },
+ {
+  "key": "m怒涛破阵",
+  "text": "怒涛破阵",
+  "clip": "move090",
+  "tone": "a",
+  "who": "军令·水师",
+  "kind": "move",
+  "seconds": 0.812,
+  "voice": "猛将"
+ },
+ {
+  "key": "f怒涛破阵",
+  "text": "怒涛破阵",
+  "clip": "move091",
+  "tone": "f",
+  "who": "军令·水师",
+  "kind": "move",
+  "seconds": 0.759,
+  "voice": "女侠"
+ },
+ {
+  "key": "m横扫千军",
+  "text": "横扫千军",
+  "clip": "move092",
+  "tone": "a",
+  "who": "旧普攻名",
+  "kind": "move",
+  "seconds": 0.908,
+  "voice": "猛将"
+ },
+ {
+  "key": "f横扫千军",
+  "text": "横扫千军",
+  "clip": "move093",
+  "tone": "f",
+  "who": "旧普攻名",
+  "kind": "move",
+  "seconds": 0.768,
+  "voice": "女侠"
+ },
+ {
+  "key": "f回风斩",
+  "text": "回风斩",
+  "clip": "move094",
+  "tone": "f",
+  "who": "女主角",
+  "kind": "move",
+  "seconds": 0.541,
+  "voice": "女侠"
+ },
+ {
+  "key": "f回风军阵",
+  "text": "回风军阵",
+  "clip": "move095",
+  "tone": "f",
+  "who": "女主角中军",
+  "kind": "move",
+  "seconds": 0.713,
+  "voice": "女侠"
+ },
+ {
+  "key": "a看招",
+  "text": "看招",
+  "clip": "cry000",
+  "tone": "a",
+  "who": "猛将",
+  "kind": "cry",
+  "seconds": 0.452,
+  "voice": "猛将"
+ },
+ {
+  "key": "a接招",
+  "text": "接招",
+  "clip": "cry001",
+  "tone": "a",
+  "who": "猛将",
+  "kind": "cry",
+  "seconds": 0.456,
+  "voice": "猛将"
+ },
+ {
+  "key": "a休走",
+  "text": "休走",
+  "clip": "cry002",
+  "tone": "a",
+  "who": "猛将",
+  "kind": "cry",
+  "seconds": 0.574,
+  "voice": "猛将"
+ },
+ {
+  "key": "a看刀",
+  "text": "看刀",
+  "clip": "cry003",
+  "tone": "a",
+  "who": "猛将",
+  "kind": "cry",
+  "seconds": 0.459,
+  "voice": "猛将"
+ },
+ {
+  "key": "a看箭",
+  "text": "看箭",
+  "clip": "cry004",
+  "tone": "a",
+  "who": "猛将",
+  "kind": "cry",
+  "seconds": 0.473,
+  "voice": "猛将"
+ },
+ {
+  "key": "a看打",
+  "text": "看打",
+  "clip": "cry005",
+  "tone": "a",
+  "who": "猛将",
+  "kind": "cry",
+  "seconds": 0.496,
+  "voice": "猛将"
+ },
+ {
+  "key": "a看枪",
+  "text": "看枪",
+  "clip": "cry006",
+  "tone": "a",
+  "who": "猛将",
+  "kind": "cry",
+  "seconds": 0.475,
+  "voice": "猛将"
+ },
+ {
+  "key": "a看戟",
+  "text": "看戟",
+  "clip": "cry007",
+  "tone": "a",
+  "who": "猛将",
+  "kind": "cry",
+  "seconds": 0.465,
+  "voice": "猛将"
+ },
+ {
+  "key": "b看招",
+  "text": "看招",
+  "clip": "cry008",
+  "tone": "b",
+  "who": "少年",
+  "kind": "cry",
+  "seconds": 0.549,
+  "voice": "少年"
+ },
+ {
+  "key": "b接招",
+  "text": "接招",
+  "clip": "cry009",
+  "tone": "b",
+  "who": "少年",
+  "kind": "cry",
+  "seconds": 0.512,
+  "voice": "少年"
+ },
+ {
+  "key": "b休走",
+  "text": "休走",
+  "clip": "cry010",
+  "tone": "b",
+  "who": "少年",
+  "kind": "cry",
+  "seconds": 0.429,
+  "voice": "少年"
+ },
+ {
+  "key": "b看刀",
+  "text": "看刀",
+  "clip": "cry011",
+  "tone": "b",
+  "who": "少年",
+  "kind": "cry",
+  "seconds": 0.498,
+  "voice": "少年"
+ },
+ {
+  "key": "b看箭",
+  "text": "看箭",
+  "clip": "cry012",
+  "tone": "b",
+  "who": "少年",
+  "kind": "cry",
+  "seconds": 0.457,
+  "voice": "少年"
+ },
+ {
+  "key": "b看打",
+  "text": "看打",
+  "clip": "cry013",
+  "tone": "b",
+  "who": "少年",
+  "kind": "cry",
+  "seconds": 0.535,
+  "voice": "少年"
+ },
+ {
+  "key": "b看枪",
+  "text": "看枪",
+  "clip": "cry014",
+  "tone": "b",
+  "who": "少年",
+  "kind": "cry",
+  "seconds": 0.669,
+  "voice": "少年"
+ },
+ {
+  "key": "b看戟",
+  "text": "看戟",
+  "clip": "cry015",
+  "tone": "b",
+  "who": "少年",
+  "kind": "cry",
+  "seconds": 0.487,
+  "voice": "少年"
+ },
+ {
+  "key": "c看招",
+  "text": "看招",
+  "clip": "cry016",
+  "tone": "c",
+  "who": "儒将",
+  "kind": "cry",
+  "seconds": 0.434,
+  "voice": "儒将"
+ },
+ {
+  "key": "c接招",
+  "text": "接招",
+  "clip": "cry017",
+  "tone": "c",
+  "who": "儒将",
+  "kind": "cry",
+  "seconds": 0.365,
+  "voice": "儒将"
+ },
+ {
+  "key": "c休走",
+  "text": "休走",
+  "clip": "cry018",
+  "tone": "c",
+  "who": "儒将",
+  "kind": "cry",
+  "seconds": 0.384,
+  "voice": "儒将"
+ },
+ {
+  "key": "c看刀",
+  "text": "看刀",
+  "clip": "cry019",
+  "tone": "c",
+  "who": "儒将",
+  "kind": "cry",
+  "seconds": 0.353,
+  "voice": "儒将"
+ },
+ {
+  "key": "c看箭",
+  "text": "看箭",
+  "clip": "cry020",
+  "tone": "c",
+  "who": "儒将",
+  "kind": "cry",
+  "seconds": 0.362,
+  "voice": "儒将"
+ },
+ {
+  "key": "c看打",
+  "text": "看打",
+  "clip": "cry021",
+  "tone": "c",
+  "who": "儒将",
+  "kind": "cry",
+  "seconds": 0.398,
+  "voice": "儒将"
+ },
+ {
+  "key": "c看枪",
+  "text": "看枪",
+  "clip": "cry022",
+  "tone": "c",
+  "who": "儒将",
+  "kind": "cry",
+  "seconds": 0.483,
+  "voice": "儒将"
+ },
+ {
+  "key": "c看戟",
+  "text": "看戟",
+  "clip": "cry023",
+  "tone": "c",
+  "who": "儒将",
+  "kind": "cry",
+  "seconds": 0.406,
+  "voice": "儒将"
+ },
+ {
+  "key": "f看招",
+  "text": "看招",
+  "clip": "cry024",
+  "tone": "f",
+  "who": "女侠",
+  "kind": "cry",
+  "seconds": 0.376,
+  "voice": "女侠"
+ },
+ {
+  "key": "f接招",
+  "text": "接招",
+  "clip": "cry025",
+  "tone": "f",
+  "who": "女侠",
+  "kind": "cry",
+  "seconds": 0.357,
+  "voice": "女侠"
+ },
+ {
+  "key": "f休走",
+  "text": "休走",
+  "clip": "cry026",
+  "tone": "f",
+  "who": "女侠",
+  "kind": "cry",
+  "seconds": 0.367,
+  "voice": "女侠"
+ },
+ {
+  "key": "f看刀",
+  "text": "看刀",
+  "clip": "cry027",
+  "tone": "f",
+  "who": "女侠",
+  "kind": "cry",
+  "seconds": 0.39,
+  "voice": "女侠"
+ },
+ {
+  "key": "f看箭",
+  "text": "看箭",
+  "clip": "cry028",
+  "tone": "f",
+  "who": "女侠",
+  "kind": "cry",
+  "seconds": 0.364,
+  "voice": "女侠"
+ },
+ {
+  "key": "f看打",
+  "text": "看打",
+  "clip": "cry029",
+  "tone": "f",
+  "who": "女侠",
+  "kind": "cry",
+  "seconds": 0.356,
+  "voice": "女侠"
+ },
+ {
+  "key": "f看枪",
+  "text": "看枪",
+  "clip": "cry030",
+  "tone": "f",
+  "who": "女侠",
+  "kind": "cry",
+  "seconds": 0.369,
+  "voice": "女侠"
+ },
+ {
+  "key": "f看戟",
+  "text": "看戟",
+  "clip": "cry031",
+  "tone": "f",
+  "who": "女侠",
+  "kind": "cry",
+  "seconds": 0.362,
+  "voice": "女侠"
+ },
+ {
+  "key": "a吃洒家一棍",
+  "text": "吃洒家一棍",
+  "clip": "cry032",
+  "tone": "a",
+  "who": "猛将",
+  "kind": "cry",
+  "seconds": 0.908,
+  "voice": "猛将"
+ },
+ {
+  "key": "e受死",
+  "text": "受死",
+  "clip": "cry033",
+  "tone": "e",
+  "who": "敌兵",
+  "kind": "cry",
+  "seconds": 0.715,
+  "voice": "敌兵"
+ },
+ {
+  "key": "e拿下",
+  "text": "拿下",
+  "clip": "cry034",
+  "tone": "e",
+  "who": "敌兵",
+  "kind": "cry",
+  "seconds": 0.438,
+  "voice": "敌兵"
+ },
+ {
+  "key": "e休走",
+  "text": "休走",
+  "clip": "cry035",
+  "tone": "e",
+  "who": "敌兵",
+  "kind": "cry",
+  "seconds": 0.598,
+  "voice": "敌兵"
+ },
+ {
+  "key": "e看刀",
+  "text": "看刀",
+  "clip": "cry036",
+  "tone": "e",
+  "who": "敌兵",
+  "kind": "cry",
+  "seconds": 0.486,
+  "voice": "敌兵"
+ },
+ {
+  "key": "e看箭",
+  "text": "看箭",
+  "clip": "cry037",
+  "tone": "e",
+  "who": "敌兵",
+  "kind": "cry",
+  "seconds": 0.495,
+  "voice": "敌兵"
+ },
+ {
+  "key": "e看打",
+  "text": "看打",
+  "clip": "cry038",
+  "tone": "e",
+  "who": "敌兵",
+  "kind": "cry",
+  "seconds": 0.513,
+  "voice": "敌兵"
+ },
+ {
+  "key": "e看枪",
+  "text": "看枪",
+  "clip": "cry039",
+  "tone": "e",
+  "who": "敌兵",
+  "kind": "cry",
+  "seconds": 0.493,
+  "voice": "敌兵"
+ }
+]
